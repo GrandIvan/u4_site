@@ -657,7 +657,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
   
   .nav.open { transform: none; }
   
-  /* Делаем все ссылки широкими и убираем центрирование */
+  /* Делаем все ссылки широкими, убираем ограничения */
   .nav a {
     color: var(--ink) !important;
     padding: 14px 18px;
@@ -665,8 +665,8 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
     border-radius: 12px;
     justify-content: center;
     text-align: center;
-    max-width: none; 
-    margin: 0; /* Убираем margin: 0 auto, из-за которого была узкая кнопка */
+    max-width: none !important; /* Принудительно убираем ограничение */
+    margin: 0 !important;       /* Принудительно убираем центрирование */
     white-space: normal;
     width: 100%;
   }
@@ -674,7 +674,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
   .nav a:hover { background: var(--purple-100); }
   
   .nav .nav-cta {
-    margin: 20px 0 0;
+    margin: 20px 0 0 !important;
     justify-content: center;
     padding: 16px 24px;
     order: 1;
@@ -684,7 +684,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
   
   .theme-toggle {
     order: 2;
-    margin: 10px 0 0;
+    margin: 10px 0 0 !important;
     padding: 14px 18px;
     color: var(--ink);
     border-radius: 12px;
