@@ -172,7 +172,7 @@ h2.title{
 }
 .nav a:not(.nav-long) { white-space: nowrap; }
 .nav .nav-long { 
-  max-width: 160px; /* Увеличили ширину для "Концептуальной основы" */
+  max-width: 160px;
   white-space: normal; 
 }
 
@@ -186,14 +186,14 @@ h2.title{
   color:#fff !important;
   opacity:1;
   padding:11px 24px;
-  border: 1.5px solid rgba(255,255,255,0.4); /* Добавили рамку */
+  border: 1.5px solid rgba(255,255,255,0.4);
   box-shadow:0 4px 12px rgba(135,24,157,.25);
   max-width: none;
   white-space: nowrap;
 }
 .nav .nav-cta:hover{
   background:var(--purple-700);
-  border-color: #fff; /* Рамка становится ярче */
+  border-color: #fff;
   box-shadow:0 6px 16px rgba(135,24,157,.35);
   transform:translateY(-1px);
 }
@@ -634,7 +634,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
     background: rgba(18,12,24,.95);
   }
 
-  /* Мобильная шторка (центрированная) */
+  /* Мобильная шторка */
   .nav{
     position: fixed;
     top: 0;
@@ -657,6 +657,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
   
   .nav.open { transform: none; }
   
+  /* Делаем все ссылки широкими и центрируем текст */
   .nav a {
     color: var(--ink) !important;
     padding: 14px 18px;
@@ -664,7 +665,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
     border-radius: 12px;
     justify-content: center;
     text-align: center;
-    max-width: none;
+    max-width: none; /* Убираем ограничение ширины */
     white-space: normal;
     width: 100%;
   }
@@ -677,7 +678,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
     padding: 16px 24px;
     order: 1;
     width: 100%;
-    border: none; /* На мобилке рамка не нужна, там и так темный фон */
+    border: none;
   }
   
   .theme-toggle {
