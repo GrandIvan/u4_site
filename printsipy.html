@@ -111,11 +111,15 @@
     .principles { margin-bottom: 56px; }
     .principles p { font-size: .96rem; }
     .actions .btn { width: 100%; }
-    .bg-arrows img { width: 220px; left: -70px; top: 45%; }
+    
+    /* СТРЕЛКИ: поднимаем выше (было top: 45%, теперь 25%) */
+    .bg-arrows img { width: 220px; left: -70px; top: 25%; }
   }
   @media (max-width: 480px) {
     .top-back { font-size: .75rem; }
-    .bg-arrows img { width: 160px; left: -50px; top: 60%; }
+    
+    /* СТРЕЛКИ: на узких экранах тоже поднимаем (было top: 60%, теперь 30%) */
+    .bg-arrows img { width: 160px; left: -50px; top: 30%; }
   }
 </style>
 </head>
