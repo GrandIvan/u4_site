@@ -657,7 +657,7 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
   
   .nav.open { transform: none; }
   
-  /* Делаем все ссылки широкими и центрируем текст */
+  /* Делаем все ссылки широкими, убираем margin: 0 auto */
   .nav a {
     color: var(--ink) !important;
     padding: 14px 18px;
@@ -665,7 +665,8 @@ a.initiative-item:hover .initiative-content .news-link{ gap:13px; opacity:1; }
     border-radius: 12px;
     justify-content: center;
     text-align: center;
-    max-width: none; /* Убираем ограничение ширины */
+    max-width: none; 
+    margin: 0; /* Убираем центрирование, которое сжимало кнопку */
     white-space: normal;
     width: 100%;
   }
