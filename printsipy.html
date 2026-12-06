@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Скрипт темы -->
+<!-- Скрипт темы (чтобы не мигало при загрузке) -->
 <script>
   (function() {
     try {
@@ -24,8 +24,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- Подключаем ОБЩИЙ style.css -->
 <link rel="stylesheet" href="style.css">
 
+<!-- Дополнительные стили только для страницы документов -->
 <style>
   /* Фоновая картинка со стрелками */
   .bg-arrows { 
@@ -37,32 +39,38 @@
   }
   .bg-arrows img { 
     position: absolute; 
-    
-    /* Чуть выше центра, чтобы верхушка не упиралась в край */
-    top: 15%; 
-    left: -80px; 
-    
-    /* Крупный размер, чтобы стрелки уходили за нижний край экрана */
-    height: 85vh; 
-    width: auto;
-    
-    opacity: 0.25; 
-    
-    /* Фиолетовый цвет в светлой теме */
-    filter: invert(23%) sepia(85%) saturate(2500%) hue-rotate(275deg) brightness(85%) contrast(95%);
+    top: 20%; 
+    left: -100px;
+    width: 340px;
+    height: auto; 
+    opacity: 0.1;
+    transform: rotate(45deg);
+    filter: invert(1); /* Для светлой темы (если картинка белая) */
   }
   
-  /* В темной теме оставляем исходный цвет (белый) */
+  /* Настройка цвета для темной темы */
   [data-theme="dark"] .bg-arrows img {
-    filter: none; 
-    opacity: 0.2; 
+    filter: invert(0);
+    opacity: 0.15;
   }
 
-  /* Верхняя навигация */
+  /* Верхняя навигация для документов */
   .top-nav { position: absolute; top: 36px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
   .top-back { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--muted); transition: color .25s; }
   .top-back:hover { color: var(--accent-text); }
-  .top-logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--white); padding: 2px; background: var(--white); box-shadow: 0 0 0 2px var(--purple-100), 0 6px 16px rgba(135,23,157,.20); }
+  
+  .top-logo { 
+    width: 44px; 
+    height: 44px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 2px solid var(--white); 
+    padding: 2px; 
+    background: var(--white); 
+    box-shadow: 0 0 0 2px var(--purple-100), 0 6px 16px rgba(135,23,157,.20); 
+    flex-shrink: 0; /* Чтобы логотип не сжимался */
+    display: block;
+  }
 
   /* Контейнер документа */
   .document { max-width: 820px; margin: 0 auto; padding: 110px 60px 140px; position: relative; z-index: 1; }
@@ -84,28 +92,41 @@
   /* Кнопки */
   .actions { margin-top: 70px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 14px; flex-wrap: wrap; }
   
-  /* Адаптив */
+  /* Адаптив для документов */
   @media (max-width: 760px) {
     .document { padding: 100px 28px 80px; }
-    .top-nav { top: 26px; left: 20px; right: 20px; }
+    .top-nav { top: 26px; left: 20px; right: 20px; gap: 10px; }
     .top-back { font-size: .78rem; }
-    .top-logo { width: 38px; height: 38px; }
+    .top-logo { width: 36px; height: 36px; }
+    
     .title-block { padding-bottom: 56px; margin-bottom: 56px; }
     .title-block .subtitle { max-width: none; }
     .principles { margin-bottom: 56px; }
     .principles p { font-size: .96rem; }
     .actions .btn { width: 100%; }
-    
-    /* На мобилках уменьшаем размер и смещаем сильнее влево */
-    .bg-arrows img { height: 50vh; left: -40px; opacity: 0.15; top: 10%; }
+
+    /* Опускаем стрелки ниже на мобилке */
+    .bg-arrows img { 
+      width: 220px; 
+      left: -70px; 
+      top: 45%; /* Сдвинули вниз */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .bg-arrows img { 
+      width: 160px; 
+      left: -50px; 
+      top: 60%; /* Ещё ниже для узких экранов */
+    }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ ФОН: КАРТИНКА СО СТРЕЛКАМИ ============ -->
+<!-- ============ ФОН: КАРТИНКА С ТРЕМЯ СТРЕЛКАМИ ============ -->
 <div class="bg-arrows" aria-hidden="true">
-  <!-- ЗАМЕНИТЕ 'arrows.png' НА ИМЯ ВАШЕГО ФАЙЛА -->
+  <!-- Замените arrows.png на имя вашего файла (например, arrows.svg) -->
   <img src="arrows.png" alt="">
 </div>
 
@@ -115,6 +136,7 @@
     ← На главную
   </a>
   
+  <!-- Блок с логотипом и переключателем темы -->
   <div style="display: flex; align-items: center; gap: 15px;">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" style="color: var(--ink); background: var(--purple-50); padding: 8px 12px;">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -135,6 +157,7 @@
   <!-- ============ БЛОК I. ИДЕОЛОГИЯ ============ -->
   <section class="principles" aria-labelledby="block-1">
     <span class="section-label" id="block-1">I.<span>Идеология</span></span>
+
     <p><span class="num">1.</span> <span class="name">Мы — левая демократическая организация.</span> Левая демократическая идеология включает в себя множество принципов, за которые мы выступаем: равенство, рабочие права, солидарность, расширенные права человека, самоуправление, максимальное распространение демократии, общественное благо выше частной прибыли, мирная внешняя политика, антишовинизм.</p>
     <p><span class="num">2.</span> <span class="name">Прогрессивность, в том числе в культуре.</span> Сюда также входит множество принципов: экология, борьба с дискриминацией по полу и сексуальной ориентации, затраты на образование и популяризация науки. Все эти пункты неотделимы от анти-элитарных настроений и общей левой политики.</p>
     <p><span class="num">3.</span> <span class="name">Отказ от косплея XX века.</span> Мы не отказываемся от изучения истории для извлечения уроков. Но мы отказываемся от построения всей идентичности организации на ответах на вопросы, кто из левых был прав во время революции в России, в Веймаре и т. д. Мы живём в XXI веке и сосредоточены на современных задачах, методах, вызовах и стремлении к реальным изменениям. Мы учимся у прошлого, но не живём в нём.</p>
@@ -146,6 +169,7 @@
   <!-- ============ БЛОК II. СТРАТЕГИЯ ============ -->
   <section class="principles" aria-labelledby="block-2">
     <span class="section-label" id="block-2">II.<span>Стратегия</span></span>
+
     <p><span class="num">1.</span> <span class="name">Рациональность.</span> Это наш главный метод. Мы выбираем концепцию политики, ориентированную на результат. Организация основывает свои действия и анализ на объективных условиях и фактах и исходя из них пытается выбрать наиболее эффективные решения. Мы пытаемся найти практические способы реализации наших целей и левых демократических идей, опираясь на трезвый расчёт. Подходить к политике нужно стратегически, а не эмоционально.</p>
     <p><span class="num">2.</span> <span class="name">Политическая борьба.</span> Мы существуем, чтобы добиться изменений, чтобы воплощать левые демократические принципы и построить справедливое общество.</p>
     <p><span class="num">3.</span> <span class="name">Мы — протопартия.</span> Мы надеемся стать значимой силой, способной влиять не только на локальную, но и на глобальную российскую политику. Наша цель — не создание закрытой секты, клуба или избы-читальни для самоутверждения в узком кругу, а построение широкого, открытого и эффективного движения, способного бороться за интересы людей.</p>
@@ -156,6 +180,7 @@
   <!-- ============ БЛОК III. ОРГАНИЗАЦИЯ ============ -->
   <section class="principles" aria-labelledby="block-3">
     <span class="section-label" id="block-3">III.<span>Организация</span></span>
+
     <p><span class="num">1.</span> <span class="name">Рациональность, эффективность.</span> Структурно-организационные вопросы в первую очередь строятся исходя из общего принципа рациональности. Структура должна быть настроена на достижение наших целей в современных условиях и основана на анализе. Мы сосредоточены на построении эффективной организации.</p>
     <p><span class="num">2.</span> <span class="name">Общая демократичность организации.</span> Цели и важные решения должны быть получены путём демократии из воли участников. При этом этот принцип для организации выводится из принципа рациональности, и демократия не должна превращаться в карго-культ голосований ради самих голосований.</p>
     <p><span class="num">3.</span> <span class="name">Аргументированность.</span> Важные решения должны приниматься только по итогам всестороннего и честного обсуждения. Качество решения напрямую зависит от качества дискуссии.</p>
@@ -175,12 +200,14 @@
 
 </main>
 
+<!-- Скрипт переключателя темы -->
 <script>
   (function() {
     var root = document.documentElement;
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
     
+    // Синхронизация иконок
     function sync() {
       var isDark = root.getAttribute('data-theme') === 'dark';
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
