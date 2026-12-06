@@ -26,14 +26,23 @@
 <link rel="stylesheet" href="style.css">
 <style>
   /* =========================================
-     ФОН: КАРТИНКА СО СТРЕЛКАМИ
+     ФОН: КАРТИНКА СО СТРЕЛКАМИ (БЕЗ НАКЛОНА)
      ========================================= */
   .bg-arrows { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .bg-arrows img { 
-    position: absolute; top: 20%; left: -100px; width: 340px; height: auto; 
-    opacity: 0.1; transform: rotate(45deg); filter: invert(1); 
+    position: absolute; 
+    top: 20%; 
+    left: -100px; 
+    width: 340px; 
+    height: auto; 
+    opacity: 0.1; 
+    /* Убрали transform: rotate(45deg); */
+    filter: invert(1); /* Для светлой темы (если картинка белая) */
   }
-  [data-theme="dark"] .bg-arrows img { filter: invert(0); opacity: 0.15; }
+  [data-theme="dark"] .bg-arrows img { 
+    filter: invert(0); 
+    opacity: 0.15; 
+  }
 
   /* =========================================
      ВЕРХНЯЯ НАВИГАЦИЯ (ШАПКА)
@@ -46,45 +55,51 @@
   .top-back { 
     display: inline-flex; align-items: center; gap: 8px; 
     font-size: .85rem; font-weight: 600; color: var(--muted); transition: color .25s; 
-    white-space: nowrap; /* Запрещаем перенос текста "На главную" */
+    white-space: nowrap;
   }
   .top-back:hover { color: var(--accent-text); }
   
-  /* Правая часть шапки: кнопка темы + логотип */
+  /* Правая часть: логотип и кнопка темы */
   .top-nav-right {
     display: flex; 
     align-items: center; 
-    gap: 12px; 
+    gap: 10px; 
     flex-shrink: 0; 
   }
 
-  /* Кнопка темы */
-  .theme-toggle { 
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    color: var(--ink); 
-    background: var(--purple-50); 
+  /* Общий стиль для обеих кнопок в шапке (чтобы они были одинаковыми) */
+  .nav-btn {
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0; /* Не сжимать */
+    background: var(--surface); /* Или var(--purple-50), если хотите цветную */
     border: 1px solid var(--line);
+    flex-shrink: 0;
+    transition: background .25s, border-color .25s, transform .2s;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
-  .theme-toggle svg { width: 20px; height: 20px; }
-  
+  .nav-btn:hover {
+    background: var(--purple-50);
+    border-color: var(--purple-200);
+    transform: translateY(-1px);
+  }
+
   /* Логотип */
   .top-logo { 
-    width: 40px; 
-    height: 40px; 
+    width: 100%; 
+    height: 100%; 
     border-radius: 50%; 
     object-fit: cover; 
-    border: 2px solid var(--white); 
-    background: var(--white); 
-    box-shadow: 0 0 0 2px var(--purple-100), 0 4px 12px rgba(135,23,157,.2); 
-    flex-shrink: 0; /* Жестко фиксируем, чтобы не сжимался */
-    display: block;
+  }
+
+  /* Иконка внутри кнопки темы */
+  .nav-btn svg {
+    width: 20px;
+    height: 20px;
   }
 
   /* =========================================
@@ -118,10 +133,9 @@
     .top-back { font-size: .8rem; }
     .top-nav-right { gap: 8px; }
     
-    /* Уменьшаем кнопку и логотип */
-    .theme-toggle { width: 34px; height: 34px; }
-    .theme-toggle svg { width: 18px; height: 18px; }
-    .top-logo { width: 34px; height: 34px; }
+    /* Уменьшаем кнопки в шапке */
+    .nav-btn { width: 36px; height: 36px; }
+    .nav-btn svg { width: 18px; height: 18px; }
     
     .title-block { padding-bottom: 56px; margin-bottom: 56px; }
     .title-block .subtitle { max-width: none; }
@@ -129,7 +143,7 @@
     .principles p { font-size: .96rem; }
     .actions .btn { width: 100%; }
 
-    /* Опускаем стрелки ниже */
+    /* Опускаем стрелки ниже (без наклона) */
     .bg-arrows img { width: 220px; left: -70px; top: 45%; }
   }
   
@@ -149,11 +163,15 @@
   <a href="index.html" class="top-back">← На главную</a>
   
   <div class="top-nav-right">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+    <!-- Логотип слева -->
+    <a href="index.html" class="nav-btn" style="padding: 2px;">
+      <img src="logo.png" alt="Участие" class="top-logo">
+    </a>
+    <!-- Кнопка темы справа -->
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Переключить тему">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     </button>
-    <a href="index.html"><img src="logo.png" alt="Участие" class="top-logo"></a>
   </div>
 </div>
 
