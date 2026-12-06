@@ -37,19 +37,24 @@
   }
   .bg-arrows img { 
     position: absolute; 
-    top: 5%; /* Подняли стрелки вверх */
-    left: -20px; 
-    height: 65vh; /* Чуть уменьшили высоту, чтобы не улетали вниз */
-    width: auto; 
-    opacity: 0.25; /* Сделали более заметными */
     
-    /* Фильтр для покраски белой картинки в фиолетовый в светлой теме */
+    /* Чуть выше центра, чтобы верхушка не упиралась в край */
+    top: 15%; 
+    left: -80px; 
+    
+    /* Крупный размер, чтобы стрелки уходили за нижний край экрана */
+    height: 85vh; 
+    width: auto;
+    
+    opacity: 0.25; 
+    
+    /* Фиолетовый цвет в светлой теме */
     filter: invert(23%) sepia(85%) saturate(2500%) hue-rotate(275deg) brightness(85%) contrast(95%);
   }
   
-  /* В темной теме возвращаем картинке изначальный цвет (белый) */
+  /* В темной теме оставляем исходный цвет (белый) */
   [data-theme="dark"] .bg-arrows img {
-    filter: none;
+    filter: none; 
     opacity: 0.2; 
   }
 
@@ -92,7 +97,7 @@
     .actions .btn { width: 100%; }
     
     /* На мобилках уменьшаем размер и смещаем сильнее влево */
-    .bg-arrows img { height: 45vh; left: -30px; opacity: 0.15; top: 2%; }
+    .bg-arrows img { height: 50vh; left: -40px; opacity: 0.15; top: 10%; }
   }
 </style>
 </head>
