@@ -25,24 +25,35 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Фоновая картинка со стрелками (возвращаем наклон) */
+  /* =========================================
+     ФОН: КАРТИНКА СО СТРЕЛКАМИ
+     ========================================= */
   .bg-arrows { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  
   .bg-arrows img { 
     position: absolute; 
     top: 20%; 
     left: -100px; 
     width: 340px; 
     height: auto; 
-    opacity: 0.1; 
-    transform: rotate(45deg); /* Тот самый наклон */
-    filter: invert(1); 
+    /* Сделали стрелку заметнее (0.2 вместо 0.1) и повернули на 45 градусов */
+    opacity: 0.25; 
+    transform: rotate(45deg); 
+    
+    /* ФИЛЬТР: Делаем картинку фиолетовой, даже если она черная или белая */
+    /* Если твоя картинка уже фиолетовая, этот фильтр можно убрать */
+    filter: invert(17%) sepia(89%) saturate(2222%) hue-rotate(275deg) brightness(94%) contrast(101%);
   }
+  
+  /* В темной теме делаем стрелку еще ярче и светлее */
   [data-theme="dark"] .bg-arrows img { 
-    filter: invert(0); 
-    opacity: 0.15; 
+    opacity: 0.4; 
+    filter: invert(70%) sepia(36%) saturate(856%) hue-rotate(248deg) brightness(99%) contrast(94%);
   }
 
-  /* Верхняя навигация */
+  /* =========================================
+     ВЕРХНЯЯ НАВИГАЦИЯ
+     ========================================= */
   .top-nav { 
     position: absolute; top: 36px; left: 40px; right: 40px; 
     display: flex; justify-content: space-between; align-items: center; z-index: 5; 
@@ -54,21 +65,30 @@
   }
   .top-back:hover { color: var(--accent-text); }
   
-  /* Кнопка темы (одинокая, справа) */
+  /* Идеально круглая кнопка темы */
   .theme-toggle { 
+    width: 44px;
+    height: 44px;
+    padding: 0;
     color: var(--ink); 
     background: var(--purple-50); 
-    padding: 8px 12px; 
-    border-radius: 100px; 
-    display: inline-flex; 
+    border-radius: 50%; /* Круглая */
+    display: flex; 
     align-items: center; 
     justify-content: center; 
-    flex-shrink: 0; /* Запрещаем сжиматься */
+    flex-shrink: 0; /* Не сжимается */
     border: 1px solid var(--line);
+    transition: background .25s, border-color .25s;
+  }
+  .theme-toggle:hover {
+    background: var(--purple-100);
+    border-color: var(--purple-200);
   }
   .theme-toggle svg { width: 20px; height: 20px; }
 
-  /* Контейнер документа */
+  /* =========================================
+     ДОКУМЕНТ
+     ========================================= */
   .document { max-width: 820px; margin: 0 auto; padding: 110px 60px 140px; position: relative; z-index: 1; }
   .title-block { position: relative; z-index: 2; padding-bottom: 70px; border-bottom: 1px solid var(--line); margin-bottom: 70px; }
   .title-block h1 { font-size: clamp(2.8rem, 7vw, 4.5rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; color: var(--accent-text); margin-bottom: 22px; }
@@ -82,12 +102,16 @@
   .principles p .name { font-weight: 700; color: var(--ink); }
   .actions { margin-top: 70px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 14px; flex-wrap: wrap; }
   
-  /* Адаптив */
+  /* =========================================
+     АДАПТИВ
+     ========================================= */
   @media (max-width: 760px) {
     .document { padding: 100px 24px 80px; }
     .top-nav { top: 26px; left: 20px; right: 20px; }
     .top-back { font-size: .8rem; }
-    .theme-toggle { padding: 6px 10px; }
+    
+    /* Уменьшаем кнопку на мобилке */
+    .theme-toggle { width: 36px; height: 36px; }
     .theme-toggle svg { width: 18px; height: 18px; }
     
     .title-block { padding-bottom: 56px; margin-bottom: 56px; }
@@ -115,7 +139,7 @@
 <div class="top-nav">
   <a href="index.html" class="top-back">← На главную</a>
   
-  <!-- Оставили только переключатель темы, логотип убрали -->
+  <!-- Оставили только круглую кнопку темы -->
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
