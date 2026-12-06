@@ -24,19 +24,34 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<!-- Подключаем ОБЩИЙ style.css -->
 <link rel="stylesheet" href="style.css">
 
-<!-- Дополнительные стили только для страницы документов -->
 <style>
-  /* Фоновые стрелки */
-  .bg-arrows { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .bg-arrows svg { position: absolute; color: var(--accent-text); display: block; opacity: 0.08; transform: rotate(45deg); }
-  .bg-arrows .bg-1 { width: 340px; height: 340px; top: 20%; left: -100px; }
-  .bg-arrows .bg-2 { width: 340px; height: 340px; top: 45%; left: -100px; }
-  .bg-arrows .bg-3 { width: 340px; height: 340px; top: 70%; left: -100px; }
+  /* Фоновая картинка со стрелками */
+  .bg-arrows { 
+    position: fixed; 
+    inset: 0; 
+    pointer-events: none; 
+    z-index: 0; 
+    overflow: hidden; 
+  }
+  .bg-arrows img { 
+    position: absolute; 
+    top: 25%; 
+    left: -100px; 
+    width: 340px; 
+    height: auto; 
+    opacity: 0.08; 
+    transform: rotate(45deg); 
+    /* Если картинка не подходит по цвету, удалите filter: invert(1) или поменяйте на sepia/hue-rotate */
+    filter: invert(1); 
+  }
+  [data-theme="dark"] .bg-arrows img {
+    filter: invert(0); 
+    opacity: 0.15; 
+  }
 
-  /* Верхняя навигация для документов */
+  /* Верхняя навигация */
   .top-nav { position: absolute; top: 36px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
   .top-back { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--muted); transition: color .25s; }
   .top-back:hover { color: var(--accent-text); }
@@ -62,7 +77,7 @@
   /* Кнопки */
   .actions { margin-top: 70px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; gap: 14px; flex-wrap: wrap; }
   
-  /* Адаптив для документов */
+  /* Адаптив */
   @media (max-width: 760px) {
     .document { padding: 100px 28px 80px; }
     .top-nav { top: 26px; left: 20px; right: 20px; }
@@ -73,22 +88,19 @@
     .principles { margin-bottom: 56px; }
     .principles p { font-size: .96rem; }
     .actions .btn { width: 100%; }
-    .bg-arrows .bg-1 { width: 220px; height: 220px; top: 22%; left: -70px; }
-    .bg-arrows .bg-2 { width: 220px; height: 220px; top: 46%; left: -70px; }
-    .bg-arrows .bg-3 { width: 220px; height: 220px; top: 70%; left: -70px; }
+    .bg-arrows img { width: 220px; left: -70px; }
   }
   @media (max-width: 480px) {
-    .bg-arrows .bg-1, .bg-arrows .bg-2, .bg-arrows .bg-3 { width: 160px; height: 160px; left: -50px; }
+    .bg-arrows img { width: 160px; left: -50px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ ФОН: ТРИ СТРЕЛКИ СЛЕВА ============ -->
+<!-- ============ ФОН: КАРТИНКА СО СТРЕЛКАМИ ============ -->
 <div class="bg-arrows" aria-hidden="true">
-  <svg class="bg-1" viewBox="0 0 60 100" fill="currentColor"><path d="M30 0 L60 40 L42 40 L42 100 L18 100 L18 40 L0 40 Z"/></svg>
-  <svg class="bg-2" viewBox="0 0 60 100" fill="currentColor"><path d="M30 0 L60 40 L42 40 L42 100 L18 100 L18 40 L0 40 Z"/></svg>
-  <svg class="bg-3" viewBox="0 0 60 100" fill="currentColor"><path d="M30 0 L60 40 L42 40 L42 100 L18 100 L18 40 L0 40 Z"/></svg>
+  <!-- ЗАМЕНИТЕ 'arrows.png' НА ИМЯ ВАШЕГО ФАЙЛА -->
+  <img src="arrows.png" alt="">
 </div>
 
 <!-- ============ НАВИГАЦИЯ ============ -->
@@ -97,7 +109,6 @@
     ← На главную
   </a>
   
-  <!-- Блок с логотипом и переключателем темы -->
   <div style="display: flex; align-items: center; gap: 15px;">
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" style="color: var(--ink); background: var(--purple-50); padding: 8px 12px;">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -161,14 +172,12 @@
 
 </main>
 
-<!-- Скрипт переключателя темы -->
 <script>
   (function() {
     var root = document.documentElement;
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
     
-    // Синхронизация иконок
     function sync() {
       var isDark = root.getAttribute('data-theme') === 'dark';
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
