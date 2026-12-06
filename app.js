@@ -59,7 +59,7 @@
     '❗': 'emoji/alert.webp', '📢': 'emoji/megaphone.webp', '❓': 'emoji/question.webp',
     '🔄': 'emoji/arrows-circle.webp', '❌': 'emoji/crowd.webp', '💯': 'emoji/hundred.webp',
     '✨': 'emoji/idea.webp', '✅': 'emoji/checkbox.webp', '💬': 'emoji/chat.webp',
-    '🤝': 'emoji/handshake.webp', '📓': 'emoji/typewriter.webp', '💿': 'emoji/dot.webp',
+    '🤝': 'emoji/handshake.webp', '🔡': 'emoji/typewriter.webp', '💿': 'emoji/dot.webp',
     '🏴‍☠️': 'emoji/flag.webp', '🔴': 'emoji/dot.webp', '✍️': 'emoji/hand-pen.webp',
     '❤️': 'emoji/fire.webp', '🧱': 'emoji/building.webp', '🪜': 'emoji/list.webp',
     '🌱': 'emoji/leaves.webp', '👉': 'emoji/arrows.webp', '🖌️': 'emoji/feather.webp',
@@ -71,7 +71,8 @@
     '🪶': 'emoji/feather.webp', '🔑': 'emoji/key.webp', '💡': 'emoji/idea.webp',
     '⛓️': 'emoji/chain.webp', '🪢': 'emoji/chain.webp', '♨️': 'emoji/fire.webp',
     '✊': 'emoji/fist.webp', '🕊️': 'emoji/dove.webp', '🏳️': 'emoji/dove.webp',
-    '🎤': 'emoji/microphone.webp', '📖': 'emoji/book.webp', '🍃': 'emoji/leaves.webp',
+    '🎤': 'emoji/microphone.webp', '📜': 'emoji/book.webp', '🍃': 'emoji/leaves.webp',
+    '📚': 'emoji/book.webp', '🗒️': 'emoji/book.webp',
     '🚀': 'emoji/rocket.webp', '🌐': 'emoji/globe.webp', '🔍': 'emoji/search.webp',
     '⚙️': 'emoji/gear.webp', '🗯️': 'emoji/dots.webp', '📍': 'emoji/location.webp',
     '📅': 'emoji/calendar.webp', '🏛️': 'emoji/building.webp'
