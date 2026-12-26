@@ -74,7 +74,7 @@
     '🎤': 'emoji/microphone.webp', '📜': 'emoji/book.webp', '🍃': 'emoji/leaves.webp',
     '📚': 'emoji/book.webp', '🗒️': 'emoji/book.webp',
     '🚀': 'emoji/rocket.webp', '🌐': 'emoji/globe.webp', '🔍': 'emoji/search.webp',
-    '⚙️': 'emoji/gear.webp', '🗯️': 'emoji/dots.webp', '📍': 'emoji/location.webp', '📅': 'emoji/calendar.webp',
+    '⚙️': 'emoji/gear.webp', '🗯️': 'emoji/dots.webp', '📍': 'emoji/location.webp', '❇️': 'emoji/scales.webp',
     '📅': 'emoji/calendar.webp', '🏛️': 'emoji/building.webp'
   };
 
